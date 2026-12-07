@@ -17,28 +17,47 @@ namespace TARge25Shop.ApplicationServices.Services
             _fileServices = fileServices;
         }
 
+
         public async Task<RealEstate> Create(RealEstateDto dto)
         {
-            RealEstate realEstate = new();
+            if (dto == null)
+            {
+                throw new ArgumentNullException(nameof(dto));
+            }
 
-            realEstate.Id = Guid.NewGuid();
-            realEstate.Area = dto.Area;
-            realEstate.Location = dto.Location;
-            realEstate.RoomNumber = dto.RoomNumber;
-            realEstate.BuildingType = dto.BuildingType;
-            realEstate.CreatedAt = DateTime.Now;
-            realEstate.ModifiedAt = DateTime.Now;
+            if (string.IsNullOrWhiteSpace(dto.Location))
+            {
+                throw new ArgumentException("Location is required.");
+            }
 
-            if (dto.Files != null)
+            if (string.IsNullOrWhiteSpace(dto.BuildingType))
+            {
+                throw new ArgumentException("BuildingType is required.");
+            }
+
+            RealEstate realEstate = new()
+            {
+                Id = Guid.NewGuid(),
+                Area = dto.Area,
+                Location = dto.Location,
+                RoomNumber = dto.RoomNumber,
+                BuildingType = dto.BuildingType,
+                CreatedAt = DateTime.Now,
+                ModifiedAt = DateTime.Now
+            };
+
+            if (dto.Files != null && dto.Files.Any())
             {
                 _fileServices.UploadFilesToDatabase(dto, realEstate);
             }
 
             _context.RealEstate.Add(realEstate);
+
             await _context.SaveChangesAsync();
 
             return realEstate;
         }
+
 
         public async Task<RealEstate> Update(RealEstateDto dto)
         {

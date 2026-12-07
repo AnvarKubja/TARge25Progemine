@@ -53,6 +53,11 @@ namespace TARge25Shop.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(RealEstateCreateUpdateViewModel vm)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
+
             var dto = new RealEstateDto
             {
                 Id = vm.Id,
@@ -76,7 +81,8 @@ namespace TARge25Shop.Controllers
 
             if (result == null)
             {
-                return RedirectToAction(nameof(Index));
+                ModelState.AddModelError("", "Real estate could not be created.");
+                return View(vm);
             }
 
             return RedirectToAction(nameof(Index));

@@ -101,11 +101,13 @@ namespace TARge25Shop.RealEstateTest
         [Fact]
         public async Task ShouldNot_AddNullRealEstate_WhenDidNotAddData()
         {
-            //arrange, act
+            // Arrange
+            var dto = MockRealEstateWithNullData();
 
-            var first = await Svc<IRealEstate>().Create(MockRealEstateWithNullData());
-
-            Assert.NotNull(first);
+            // Act & Assert
+            await Assert.ThrowsAsync<ArgumentException>(
+                () => Svc<IRealEstate>().Create(dto)
+            );
         }
 
 
