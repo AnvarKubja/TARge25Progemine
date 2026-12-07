@@ -166,6 +166,32 @@ namespace TARge25Shop.RealEstateTest
             Assert.Empty(leftovers);
         }
 
+        [Theory]
+        [InlineData(55.3, 2, "Tallinn", "Apartment")]
+        [InlineData(120.0, 4, "Tartu", "House")]
+        public async Task Should_CreateRealEstate_WithProvidedValues(double area, int roomNumber, string location, string buildingType)
+        {
+            //arrange
+            var dto = new RealEstateDto
+            {
+                Area = area,
+                RoomNumber = roomNumber,
+                Location = location,
+                BuildingType = buildingType
+            };
+
+            //act
+            var result = await Svc<IRealEstate>().Create(dto);
+
+            //assert
+            Assert.NotNull(result);
+            Assert.Equal(area, result.Area);
+            Assert.Equal(roomNumber, result.RoomNumber);
+            Assert.Equal(location, result.Location);
+            Assert.Equal(buildingType, result.BuildingType);
+            Assert.InRange(result.RoomNumber, 1, 20);
+        }
+
 
         private RealEstateDto MockRealEstateData()
         {
