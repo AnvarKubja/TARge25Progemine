@@ -110,6 +110,23 @@ namespace TARge25Shop.RealEstateTest
             );
         }
 
+        [Fact]
+        public async Task Should_AddValidRealEstate_WhenDataTypeIsValid()
+        {
+            //arrange
+            var dto = MockRealEstateData();
+
+            //act 
+            var result = await Svc<IRealEstate>().Create(dto);
+
+            //assert
+            Assert.NotNull(result);
+
+            Assert.IsType<int>(result.RoomNumber);
+            Assert.IsType<string>(result.Location);
+            Assert.IsType<DateTime>(result.CreatedAt);
+        }
+
 
         private RealEstateDto MockRealEstateData()
         {

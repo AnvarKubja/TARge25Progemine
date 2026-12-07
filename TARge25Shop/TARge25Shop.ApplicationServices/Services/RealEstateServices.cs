@@ -58,7 +58,6 @@ namespace TARge25Shop.ApplicationServices.Services
             return realEstate;
         }
 
-
         public async Task<RealEstate> Update(RealEstateDto dto)
         {
             var realEstate = await _context.RealEstate
