@@ -1,5 +1,7 @@
-﻿using TARge25Shop.Core.Dto;
+﻿using TARge25Shop.Core.Domain;
+using TARge25Shop.Core.Dto;
 using TARge25Shop.Core.ServiceInterface;
+using TARge25Shop.Data;
 
 namespace TARge25Shop.RealEstateTest
 {
@@ -125,6 +127,43 @@ namespace TARge25Shop.RealEstateTest
             Assert.IsType<int>(result.RoomNumber);
             Assert.IsType<string>(result.Location);
             Assert.IsType<DateTime>(result.CreatedAt);
+        }
+
+        [Fact]
+        public async Task Should_DeleteRelatedImages_WhenDeleteRealEstate()
+        {
+            //arrange
+            var dto = MockRealEstateData();
+
+            var created = await Svc<IRealEstate>().Create(dto);
+
+            //lisate ankeedi DB ja alles siis lisanduvad pildid ankeedile juurde
+            var db = Svc<TARge25ShopContext>();
+            db.FileToDatabases.Add(new FileToDatabase
+            {
+                Id = Guid.NewGuid(),
+                RealEstateId = created.Id,
+                ImageTitle = "kitchen.jpg",
+                ImageData = new byte[] { 1, 2, 3 }
+            });
+
+            db.FileToDatabases.Add(new FileToDatabase
+            {
+                Id = Guid.NewGuid(),
+                RealEstateId = created.Id,
+                ImageTitle = "livingroom.jpg",
+                ImageData = new byte[] { 1, 2, 3 }
+            });
+            await db.SaveChangesAsync();
+
+            //act 
+            //kustutame ankeedi koos piltidega ära
+            await Svc<IRealEstate>().Delete((Guid)created.Id);
+
+            //assert kontrollib, kas see on ära kustutatud
+            var leftovers = db.FileToDatabases.Where(x => x.RealEstateId == (Guid)created.Id).ToList();
+
+            Assert.Empty(leftovers);
         }
 
 
