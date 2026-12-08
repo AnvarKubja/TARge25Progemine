@@ -5,6 +5,7 @@ using TARge25Shop.Core.Domain;
 using TARge25Shop.Core.ServiceInterface;
 using TARge25Shop.Data;
 using Microsoft.AspNetCore.Authentication.Google;
+using TARge25Shop.Core.ServiceInterface.Library;
 
 namespace TARge25Shop
 {
@@ -39,6 +40,7 @@ namespace TARge25Shop
 
             builder.Services.AddScoped<IEmailServices, EmailServices>();
             builder.Services.AddScoped<ISpaceshipServices, SpaceshipServices>();
+            builder.Services.AddScoped<IBookServices, BookServices>();
             builder.Services.AddScoped<IFileServices, FileServices>();
             builder.Services.AddScoped<IRealEstate, RealEstateServices>();
             builder.Services.AddHttpClient<IChuckNorrisServices, ChuckNorrisServices>();
