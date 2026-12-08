@@ -1,0 +1,29 @@
+﻿@model TARge25Shop.Core.Domain.Library.Book
+
+@{
+    ViewData["Title"] = "Kustuta raamat";
+}
+
+<h1>Kustuta raamat</h1>
+
+<div class="alert alert-warning">
+    Kas oled kindel, et soovid selle raamatu kustutada?
+</div>
+
+<div>
+    <p><strong>Pealkiri:</strong> @Model.Title</p>
+    <p><strong>Autor:</strong> @Model.Author</p>
+    <p><strong>Ilmumisaasta:</strong> @Model.PublishedYear</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Kustuta
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Tühista
+    </a>
+</form>

@@ -1,0 +1,72 @@
+﻿@model List<TARge25Shop.Core.Domain.Library.Book>
+
+@{
+    ViewData["Title"] = "Raamatud";
+}
+
+<h1>Raamatukogu raamatud</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Lisa uus raamat
+    </a>
+</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Pealkiri</th>
+            <th>Autor</th>
+            <th>Ilmumisaasta</th>
+            <th>Saadavus</th>
+            <th>Tegevused</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.PublishedYear</td>
+                <td>
+                    @if (book.IsAvailable)
+                    {
+                        <span class="text-success">Saadaval</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Laenutatud</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details"
+                           asp-route-id="@book.Id"
+                           class="btn btn-info btn-sm">
+                        Vaata
+                    </a>
+
+                    <a asp-action="Edit"
+                           asp-route-id="@book.Id"
+                           class="btn btn-warning btn-sm">
+                        Muuda
+                    </a>
+
+                    <a asp-action="Delete"
+                           asp-route-id="@book.Id"
+                           class="btn btn-danger btn-sm">
+                        Kustuta
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

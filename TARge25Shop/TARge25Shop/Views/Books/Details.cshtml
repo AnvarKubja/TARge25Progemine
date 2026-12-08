@@ -1,0 +1,36 @@
+﻿@model TARge25Shop.Core.Domain.Library.Book
+
+@{
+    ViewData["Title"] = "Raamatu detailid";
+}
+
+<h1>Raamatu detailid</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.Title</h4>
+
+        <p><strong>Autor:</strong> @Model.Author</p>
+
+        <p>
+            <strong>Ilmumisaasta:</strong>
+            @Model.PublishedYear
+        </p>
+
+        <p>
+            <strong>Saadavus:</strong>
+            @(Model.IsAvailable ? "Saadaval" : "Laenutatud")
+        </p>
+
+        <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+            Muuda
+        </a>
+
+        <a asp-action="Index"
+               class="btn btn-secondary">
+            Tagasi nimekirja
+        </a>
+    </div>
+</div>
