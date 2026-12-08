@@ -1,0 +1,59 @@
+﻿@model List<TARge25Shop.Core.Domain.Library.Reader>
+
+@{
+    ViewData["Title"] = "Lugejad";
+}
+
+<h1>Raamatukogu lugejad</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Lisa uus lugeja
+    </a>
+</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nimi</th>
+            <th>E-post</th>
+            <th>Tegevused</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var reader in Model)
+        {
+            <tr>
+                <td>@reader.FullName</td>
+                <td>@reader.Email</td>
+                <td>
+                    <a asp-action="Details"
+                           asp-route-id="@reader.Id"
+                           class="btn btn-info btn-sm">
+                        Vaata
+                    </a>
+
+                    <a asp-action="Edit"
+                           asp-route-id="@reader.Id"
+                           class="btn btn-warning btn-sm">
+                        Muuda
+                    </a>
+
+                    <a asp-action="Delete"
+                           asp-route-id="@reader.Id"
+                           class="btn btn-danger btn-sm">
+                        Kustuta
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

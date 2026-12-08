@@ -1,0 +1,35 @@
+﻿@model TARge25Shop.Core.Dto.Library.ReaderDto
+
+@{
+    ViewData["Title"] = "Lisa lugeja";
+}
+
+<h1>Lisa uus lugeja</h1>
+
+<form asp-action="Create" method="post">
+
+    <div class="form-group mb-3">
+        <label asp-for="FullName">Lugeja nimi</label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName"
+              class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email">E-posti aadress</label>
+        <input asp-for="Email"
+               type="email"
+               class="form-control" />
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Salvesta lugeja
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Tagasi
+    </a>
+
+</form>

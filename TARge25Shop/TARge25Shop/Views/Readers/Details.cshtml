@@ -1,0 +1,28 @@
+﻿@model TARge25Shop.Core.Domain.Library.Reader
+
+@{
+    ViewData["Title"] = "Lugeja detailid";
+}
+
+<h1>Lugeja detailid</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.FullName</h4>
+
+        <p>
+            <strong>E-post:</strong> @Model.Email
+        </p>
+
+        <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+            Muuda
+        </a>
+
+        <a asp-action="Index"
+               class="btn btn-secondary">
+            Tagasi nimekirja
+        </a>
+    </div>
+</div>
