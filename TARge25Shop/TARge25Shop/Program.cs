@@ -40,9 +40,14 @@ namespace TARge25Shop
 
             builder.Services.AddScoped<IEmailServices, EmailServices>();
             builder.Services.AddScoped<ISpaceshipServices, SpaceshipServices>();
+
+            // Andmebaasi ühenduse seaded loetakse appsettings.json failist.
+            // DefaultConnection määrab SQL Serveri ühenduse.
+            // DbContext kasutab EF Core'i kaudu seda ühendust andmebaasiga suhtlemiseks.
             builder.Services.AddScoped<IBookServices, BookServices>();
             builder.Services.AddScoped<IReaderServices, ReaderServices>();
             builder.Services.AddScoped<ILoanServices, LoanServices>();
+
             builder.Services.AddScoped<IFileServices, FileServices>();
             builder.Services.AddScoped<IRealEstate, RealEstateServices>();
             builder.Services.AddHttpClient<IChuckNorrisServices, ChuckNorrisServices>();
