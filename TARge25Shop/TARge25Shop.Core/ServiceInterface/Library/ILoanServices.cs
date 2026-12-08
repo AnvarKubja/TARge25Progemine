@@ -12,5 +12,7 @@ namespace TARge25Shop.Core.ServiceInterface.Library
         Task<Loan?> DetailAsync(int id);
         Task<Loan> Create(LoanDto dto);
         Task<Loan?> ReturnBook(int id);
+        Task<List<Book>> GetAvailableBooks();
+        Task<List<Reader>> GetReaders();
     }
 }

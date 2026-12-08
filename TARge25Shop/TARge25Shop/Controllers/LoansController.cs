@@ -1,48 +1,39 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using TARge25Shop.Core.Dto.Library;
 using TARge25Shop.Core.ServiceInterface.Library;
-using TARge25Shop.Data;
 
 namespace TARge25Shop.Controllers
 {
     public class LoansController : Controller
     {
         private readonly ILoanServices _loanServices;
-        private readonly TARge25ShopContext _context;
 
-        public LoansController(
-            ILoanServices loanServices,
-            TARge25ShopContext context)
+        public LoansController(ILoanServices loanServices)
         {
             _loanServices = loanServices;
-            _context = context;
         }
 
         //rippmenüüde andmete laadimine
         private async Task LoadOptions()
         {
             ViewBag.Books = new SelectList(
-                await _context.Books
-                .Where(x => x.IsAvailable)
-                .OrderBy(x => x.Title)
-                .ToListAsync(),
+                await _loanServices.GetAvailableBooks(),
                 "Id",
                 "Title");
 
             ViewBag.Readers = new SelectList(
-                await _context.Readers
-                .OrderBy(x => x.FullName)
-                .ToListAsync(),
+                await _loanServices.GetReaders(),
                 "Id",
-                "Fullname");
+                "FullName");
         }
 
         //kõikide laenutuste kuvamine
         public async Task<IActionResult> Index()
         {
             var loans = await _loanServices.GetAll();
+
             return View(loans);
         }
 
@@ -63,8 +54,10 @@ namespace TARge25Shop.Controllers
             if (!ModelState.IsValid)
             {
                 await LoadOptions();
+
                 return View(dto);
             }
+
             try
             {
                 await _loanServices.Create(dto);

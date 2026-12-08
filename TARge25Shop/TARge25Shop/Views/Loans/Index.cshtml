@@ -1,0 +1,83 @@
+﻿@model List<TARge25Shop.Core.Domain.Library.Loan>
+
+@{
+    ViewData["Title"] = "Laenutused";
+}
+
+<h1>Raamatute laenutused</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Uus laenutus
+    </a>
+</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Raamat</th>
+            <th>Lugeja</th>
+            <th>Laenutamise kuupäev</th>
+            <th>Tagastamise kuupäev</th>
+            <th>Tegevus</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.Book.Title</td>
+
+                <td>@loan.Reader.FullName</td>
+
+                <td>
+                    @loan.LoanDate.ToString("dd.MM.yyyy")
+                </td>
+
+                <td>
+                    @if (loan.ReturnDate.HasValue)
+                    {
+                        @loan.ReturnDate.Value.ToString("dd.MM.yyyy")
+                    }
+                    else
+                    {
+                        <span class="text-danger">
+                            Tagastamata
+                        </span>
+                    }
+                </td>
+
+                <td>
+                    @if (loan.ReturnDate == null)
+                    {
+                        <form asp-action="Return"
+                              method="post">
+                            <input type="hidden"
+                                   name="id"
+                                   value="@loan.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Tagasta raamat
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-success">
+                            Tagastatud
+                        </span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

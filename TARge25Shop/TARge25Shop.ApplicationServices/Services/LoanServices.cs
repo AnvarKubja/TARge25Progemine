@@ -110,5 +110,20 @@ namespace TARge25Shop.ApplicationServices.Services
 
             return loan;
         }
+
+        public async Task<List<Book>> GetAvailableBooks()
+        {
+            return await _context.Books
+                .Where(x => x.IsAvailable)
+                .OrderBy(x => x.Title)
+                .ToListAsync();
+        }
+
+        public async Task<List<Reader>> GetReaders()
+        {
+            return await _context.Readers
+                .OrderBy(x => x.FullName)
+                .ToListAsync();
+        }
     }
 }

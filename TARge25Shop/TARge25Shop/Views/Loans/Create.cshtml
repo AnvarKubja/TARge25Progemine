@@ -1,0 +1,42 @@
+﻿@model TARge25Shop.Core.Dto.Library.LoanDto
+
+@{
+    ViewData["Title"] = "Uus laenutus";
+}
+
+<h1>Raamatu laenutamine</h1>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label>Vali raamat</label>
+
+        <select asp-for="Bookid"
+                asp-items="ViewBag.Books"
+                class="form-select">
+            <option value="">-- Vali raamat --</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Vali lugeja</label>
+
+        <select asp-for="ReaderId"
+                asp-items="ViewBag.Readers"
+                class="form-select">
+            <option value="">-- Vali lugeja --</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Kinnita laenutus
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Tagasi
+    </a>
+
+</form>
