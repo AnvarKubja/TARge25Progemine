@@ -2,6 +2,7 @@
 using TARge25Shop.Core.Domain;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using TARge25Shop.Core.Domain.Library;
 
 namespace TARge25Shop.Data
 {
@@ -19,5 +20,23 @@ namespace TARge25Shop.Data
         public DbSet<RealEstate> RealEstate { get; set; }
         public DbSet<FileToDatabase> FileToDatabases { get; set; }
         public DbSet<IdentityRole> ApplicationUsers { get; set; }
+        public DbSet<Book> Books { get; set; }
+        public DbSet<Reader> Readers { get; set; }
+        public DbSet<Loan> Loans { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Loan>()
+                .HasOne(l => l.Book)
+                .WithMany(b => b.Loans)
+                .HasForeignKey(l => l.BookId);
+
+            modelBuilder.Entity<Loan>()
+                .HasOne(l => l.Reader)
+                .WithMany(r => r.Loans)
+                .HasForeignKey(l => l.ReaderId);
+        }
     }
 }
