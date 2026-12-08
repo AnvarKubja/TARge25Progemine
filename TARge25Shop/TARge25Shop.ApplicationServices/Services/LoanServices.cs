@@ -125,5 +125,29 @@ namespace TARge25Shop.ApplicationServices.Services
                 .OrderBy(x => x.FullName)
                 .ToListAsync();
         }
+
+        //laenutuse kustutamine
+        public async Task<bool> Delete(int id)
+        {
+            var loan = await _context.Loans
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (loan == null)
+            {
+                return false;
+            }
+
+            //aktiivset kuulutust ei tohi kustutada
+            if (loan.ReturnDate == null)
+            {
+                throw new InvalidOperationException("Enne kustutamist tuleb raamat tagastada.");
+            }
+
+            _context.Loans.Remove(loan);
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

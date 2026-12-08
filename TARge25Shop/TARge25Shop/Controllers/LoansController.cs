@@ -97,5 +97,29 @@ namespace TARge25Shop.Controllers
                 return RedirectToAction(nameof(Index));
             }
         }
+
+        //laenutuse kustutamine
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                var result = await _loanServices.Delete(id);
+
+                if (!result)
+                {
+                    return NotFound();
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+
+                return RedirectToAction(nameof(Index));
+            }
+        }
     }
 }

@@ -14,5 +14,6 @@ namespace TARge25Shop.Core.ServiceInterface.Library
         Task<Loan?> ReturnBook(int id);
         Task<List<Book>> GetAvailableBooks();
         Task<List<Reader>> GetReaders();
+        Task<bool> Delete(int id);
     }
 }

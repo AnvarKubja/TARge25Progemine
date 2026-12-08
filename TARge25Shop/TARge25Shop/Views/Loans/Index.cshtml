@@ -55,6 +55,7 @@
                     }
                 </td>
 
+                
                 <td>
                     @if (loan.ReturnDate == null)
                     {
@@ -75,8 +76,24 @@
                         <span class="text-success">
                             Tagastatud
                         </span>
+
+                        <form asp-action="Delete"
+                              method="post"
+                              class="mt-2"
+                              onsubmit="return confirm('Kas soovid selle laenutuse nimekirjast eemaldada?');">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@loan.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Eemalda nimekirjast
+                            </button>
+                        </form>
                     }
                 </td>
+
             </tr>
         }
     </tbody>
