@@ -41,6 +41,7 @@ namespace TARge25Shop
             builder.Services.AddScoped<IEmailServices, EmailServices>();
             builder.Services.AddScoped<ISpaceshipServices, SpaceshipServices>();
             builder.Services.AddScoped<IBookServices, BookServices>();
+            builder.Services.AddScoped<IReaderServices, ReaderServices>();
             builder.Services.AddScoped<IFileServices, FileServices>();
             builder.Services.AddScoped<IRealEstate, RealEstateServices>();
             builder.Services.AddHttpClient<IChuckNorrisServices, ChuckNorrisServices>();
