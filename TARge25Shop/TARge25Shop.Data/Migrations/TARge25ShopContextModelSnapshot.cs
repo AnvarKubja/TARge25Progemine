@@ -310,7 +310,7 @@ namespace TARge25Shop.Data.Migrations
                     b.Property<int>("ReaderId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("ReturnDate")
+                    b.Property<DateTime?>("ReturnDate")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
