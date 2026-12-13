@@ -29,6 +29,17 @@ namespace TARge25Shop.ApplicationServices.Services
                 .ToListAsync();
         }
 
+        public async Task<List<Loan>> GetByReader(int readerId)
+        {
+            return await _context.Loans
+                .Where(loan => loan.ReaderId == readerId)
+                .Include(loan => loan.Book)
+                .Include(loan => loan.Reader)
+                .AsNoTracking()
+                .OrderByDescending(loan => loan.LoanDate)
+                .ToListAsync();
+        }
+
         // Ühe laenutuse detailid
         public async Task<Loan?> DetailAsync(int id)
         {

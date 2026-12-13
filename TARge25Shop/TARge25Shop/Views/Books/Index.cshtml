@@ -6,6 +6,27 @@
 
 <h1>Raamatukogu raamatud</h1>
 
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label class="form-label" for="publishedYear">Ilmumisaasta</label>
+        <input class="form-control" id="publishedYear" name="publishedYear" type="number" value="@ViewBag.PublishedYear" placeholder="nt 2000" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label" for="title">Pealkiri</label>
+        <input class="form-control" id="title" name="title" value="@ViewBag.TitleSearch" placeholder="Otsi pealkirja järgi" />
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <div class="form-check">
+            <input class="form-check-input" id="onlyBorrowed" name="onlyBorrowed" type="checkbox" value="true" checked="@ViewBag.OnlyBorrowed" />
+            <label class="form-check-label" for="onlyBorrowed">Näita ainult laenutatud raamatuid</label>
+        </div>
+    </div>
+    <div class="col-md-2 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-outline-primary">Otsi</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Tühjenda</a>
+    </div>
+</form>
+
 <p>
     <a asp-action="Create" class="btn btn-primary">
         Lisa uus raamat

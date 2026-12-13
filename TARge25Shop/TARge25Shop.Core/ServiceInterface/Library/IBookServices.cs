@@ -10,6 +10,9 @@ namespace TARge25Shop.Core.ServiceInterface.Library
     {
         Task<List<Book>> GetAll();
 
+        // LINQ päringud raamatute otsimiseks ja laenutatud raamatute vaatamiseks.
+        Task<List<Book>> Search(int? publishedYear, string? title, bool onlyBorrowed);
+
         Task<Book?> DetailAsync(int id);
 
         Task<Book> Create(BookDto dto);

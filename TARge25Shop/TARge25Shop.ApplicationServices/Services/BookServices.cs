@@ -25,6 +25,29 @@ namespace TARge25Shop.ApplicationServices.Services
                 .ToListAsync();
         }
 
+        public async Task<List<Book>> Search(int? publishedYear, string? title, bool onlyBorrowed)
+        {
+            IQueryable<Book> query = _context.Books.AsNoTracking();
+
+            if (publishedYear.HasValue)
+            {
+                query = query.Where(book => book.PublishedYear == publishedYear.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(title))
+            {
+                string searchTitle = title.Trim();
+                query = query.Where(book => book.Title.Contains(searchTitle));
+            }
+
+            if (onlyBorrowed)
+            {
+                query = query.Where(book => !book.IsAvailable);
+            }
+
+            return await query.OrderBy(book => book.Title).ToListAsync();
+        }
+
         public async Task<Book?> DetailAsync(int id)
         {
             return await _context.Books
@@ -38,7 +61,7 @@ namespace TARge25Shop.ApplicationServices.Services
             book.Title = dto.Title;
             book.Author = dto.Author;
             book.PublishedYear = dto.PublishedYear;
-            book.IsAvailable = dto.IsAvailable;
+            book.IsAvailable = true;
 
             _context.Books.Add(book);
 

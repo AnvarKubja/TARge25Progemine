@@ -9,6 +9,7 @@ namespace TARge25Shop.Core.ServiceInterface.Library
     public interface ILoanServices
     {
         Task<List<Loan>> GetAll();
+        Task<List<Loan>> GetByReader(int readerId);
         Task<Loan?> DetailAsync(int id);
         Task<Loan> Create(LoanDto dto);
         Task<Loan?> ReturnBook(int id);

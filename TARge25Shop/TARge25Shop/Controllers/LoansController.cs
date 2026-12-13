@@ -30,9 +30,15 @@ namespace TARge25Shop.Controllers
         }
 
         //kõikide laenutuste kuvamine
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? readerId)
         {
-            var loans = await _loanServices.GetAll();
+            var readers = await _loanServices.GetReaders();
+            ViewBag.Readers = new SelectList(readers, "Id", "FullName", readerId);
+            ViewBag.ReaderId = readerId;
+
+            var loans = readerId.HasValue
+                ? await _loanServices.GetByReader(readerId.Value)
+                : await _loanServices.GetAll();
 
             return View(loans);
         }

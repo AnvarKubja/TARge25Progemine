@@ -14,9 +14,13 @@ namespace TARge25Shop.Controllers
         }
 
         // Kõikide raamatute kuvamine
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? publishedYear, string? title, bool onlyBorrowed = false)
         {
-            var books = await _bookServices.GetAll();
+            var books = await _bookServices.Search(publishedYear, title, onlyBorrowed);
+
+            ViewBag.PublishedYear = publishedYear;
+            ViewBag.TitleSearch = title;
+            ViewBag.OnlyBorrowed = onlyBorrowed;
 
             return View(books);
         }
