@@ -4,21 +4,29 @@
 
 //sendButtoni all on elementId-d userInput, messageInput ja sendMessage
 
-function ReceiveMessage(user, message) {
-        const li = document.createElement("li");
-        li.textContent = `${user}: ${message}`;
-        document.getElementById("messageList").appendChild(li);
-    }
+var connection = new signalR.HubConnectionBuilder().withUrl("/chatHub").build();
 
-    function sendMessage(user, message) {
-        ReceiveMessage(user, message);
-    }
+document.getElementById("sendButton").disabled = true;
 
-    document.getElementById("sendButton").addEventListener("click", function(event) {
-        const user = document.getElementById("userInput").value;
-        const message = document.getElementById("messageInput").value;
+connection.on("ReceiveMessage", function(user, message) {
+    var li = document.createElement("li");
+    document.getElementById("messageList").appendChild(li);
+    li.textContent = `${user} says: ${message}`;
+})
 
-        sendMessage(user, message);
+connection.start().then(function () {
+    document.getElementById("sendButton").disabled = false;
+}).catch(function(err) {
+    return console.error(err.toString());
+});
 
-        event.preventDefault();
+document.getElementById("sendButton").addEventListener("click", function(event){
+    const user = document.getElementById("userInput").value;
+    const message = document.getElementById("messageInput").value;
+
+    connection.invoke("SendMessage", user, message).catch(function(err) {
+        return console.error(err.toString());
     });
+
+    event.preventDefault();
+})

@@ -1,9 +1,18 @@
 ﻿<div class="mb-2">
-    <input type="text" id="userInput" placeholder="User" class="form-control mb-2" />
-    <input type="text" id="messageInput" placeholder="Message" class="form-control mb-2" />
+    <div class="input-group mb-2" style="max-width: 300px">
+        <span class="input-group-text">User:</span>
+        <input type="text" id="userInput" placeholder="User" class="form-control" />
+    </div>
+
+    <div class="input-group mb-2" style="max-width: 300px">
+        <span class="input-group-text">Message:</span>
+        <input type="text" id="messageInput" placeholder="Message" class="form-control" />
+    </div>
+
     <button id="sendButton" class="btn btn-primary">Send</button>
     <hr />
 </div>
+
 <ul id="messageList"></ul>
 
 <script src="~/js/microsoft/signalr/dist/browser/signalr.js"></script>
